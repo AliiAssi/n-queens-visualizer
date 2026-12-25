@@ -2,37 +2,49 @@ import './App.css';
 import { useState } from 'react';
 import { solve } from './logic/algorithm';
 
+const MAX_SIZE = 20; // larger boards can freeze the page
+
 function App() {
   const [solution, setSolution] = useState([]);
   const [size, setSize] = useState('');
+  const [message, setMessage] = useState('');
 
   function run() {
-    if (!size || size < 3 && size !== '1') {
-      alert('Please select a valid size');
+    const n = Number(size);
+    setSolution([]);
+
+    if (!Number.isInteger(n) || n < 1 || n > MAX_SIZE) {
+      setMessage(`Enter a whole number from 1 to ${MAX_SIZE}.`);
       return;
     }
 
-    console.log("Running with size =", size);
-    const result = solve(parseInt(size));
-    console.log(result);
-
-    if (result.length === 0) {
-      setSolution([]);
-      alert('Solution not found. N must be greater than 3 or equal to 1.');
-    } else {
-      result.shift();
-      setSolution(result);
+    const result = solve(n);
+    if (!result) {
+      setMessage(`There is no solution for a ${n} by ${n} board.`);
+      return;
     }
+
+    setMessage('');
+    setSolution(result.slice(1)); // the first row is a placeholder
   }
 
   return (
     <div className="App">
-      <h1>Size of Board</h1>
-      <input type="number" onChange={(event) => setSize(event.target.value)} value={size}></input>
+      <h1>N-Queens</h1>
+      <label>
+        Board size{' '}
+        <input
+          type="number"
+          min="1"
+          max={MAX_SIZE}
+          onChange={(event) => setSize(event.target.value)}
+          value={size}
+        />
+      </label>
       <button onClick={run}>Run</button>
+      {message && <p role="alert">{message}</p>}
       {solution.length !== 0 && (
         <div className='container'>
-          {/* Display the solution here */}
           {solution.map((row, rowIndex) => (
             <div key={rowIndex} className='row'>
               {row.map((cell, cellIndex) => (
