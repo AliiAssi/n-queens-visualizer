@@ -1,46 +1,35 @@
-# ♛ N-Queens AI Visualization
+# N-Queens
 
-A web-based visualization of the classic **N-Queens problem**, built using **React-Js** to demonstrate how backtracking algorithms solve constraint-based problems in real-time.
+The N-Queens puzzle asks you to place N queens on an N by N chessboard so that none of them can attack another. Enter a board size from 1 to 20, and this React app finds a solution and draws it.
 
-## 🚀 Features
+```
+. Q . .
+. . . Q
+Q . . .
+. . Q .
+```
 
-* Interactive N-Queens solver with visual feedback
-* Algorithm implemented in plain JavaScript
-* Lightweight front-end using HTML and CSS
-* Educational and easy to modify
+*A solution for N = 4.*
 
-## 🧩 Technologies Used
+## How it works
 
-* JavaScript
-* HTML & CSS
-* React (implied by usage)
-* Visual assets: SVG, PNG
+The solver uses **backtracking**. It places one queen per row, in the first column where no earlier queen can attack it. If a row has no safe column, it goes back to the previous row and tries the next option there.
 
-## 🛠 Installation
+Sizes 2 and 3 have no solution, and the app says so.
 
-1. Clone the repository:
+The solver is in [`src/logic/algorithm.js`](src/logic/algorithm.js), with no libraries.
 
-   ```bash
-   git clone https://github.com/AliiAssi/n-queens-ai-visualization.git
-   ```
-2. Navigate to the project folder:
+## Run it
 
-   ```bash
-   cd n-queens-ai-visualization
-   ```
-3. Install dependencies:
+```bash
+git clone https://github.com/AliiAssi/n-queens-ai-visualization.git
+cd n-queens-ai-visualization
+npm install
+npm start
+```
 
-   ```bash
-   npm install
-   ```
-4. Run the app:
+Then open http://localhost:3000. To run the tests:
 
-   ```bash
-   npm start
-   ```
-
-## 🤝 Contributing
-
-Contributions are welcome! Feel free to open issues or submit pull requests to improve the project.
-
----
+```bash
+npm test
+```
