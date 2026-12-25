@@ -22,8 +22,8 @@ The solver is in [`src/logic/algorithm.js`](src/logic/algorithm.js), with no lib
 ## Run it
 
 ```bash
-git clone https://github.com/AliiAssi/n-queens-ai-visualization.git
-cd n-queens-ai-visualization
+git clone https://github.com/AliiAssi/n-queens-visualizer.git
+cd n-queens-visualizer
 npm install
 npm start
 ```
